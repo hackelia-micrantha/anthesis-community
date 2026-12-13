@@ -32,7 +32,7 @@ MATURITY_LABELS = (
 
 PROOF_MARKERS = (
     "7 canonical governance scenarios",
-    "9 packs / 27 scenarios",
+    "9 / 27 demo packs / scenarios",
     "24 inference-integrity scenarios",
 )
 
@@ -123,6 +123,7 @@ def validate_local_references(path: Path, parser: DocumentParser) -> None:
 
 
 def require_public_proof_model(text: str, surface: str) -> None:
+    text = text.casefold()
     for marker in PROOF_MARKERS:
         require(marker in text, f"{surface} proof model missing: {marker}")
     require(
@@ -133,58 +134,80 @@ def require_public_proof_model(text: str, surface: str) -> None:
 
 def validate_homepage(parser: DocumentParser) -> None:
     text = parser.text
-    refs = " ".join(parser.references)
-    require(parser.main_sections == 9, "homepage must contain nine main sections plus the hero")
-    require("Portable, self-hostable data sovereignty for agentic AI" in text,
-            "sovereignty hero eyebrow missing")
-    require(
-        "Your agents. Your rules." in text,
-        "authorization and human authority headline missing",
-    )
-    require("Keep control where your data lives." in text,
-            "data sovereignty band missing")
-    require("Run an authorized write. Attempt a bypass." in text, "reference trial heading missing")
-    require("Keep your data under your authority, from a laptop to a self-hosted system." in text,
-            "local-first use cases missing")
-    require("Ollama" in text and "MacBook" in text and "turnkey" in text,
-            "local target use case or readiness disclosure missing")
-    require("how agents access, modify, and transmit" in text,
-            "data sovereignty must cover agent access, modification, and transfer")
-    require("does not guarantee local data handling" in text,
-            "sovereignty claims must acknowledge runtime and data-path limits")
-    require("Enforcing adapter" in text and "Source of truth" in text,
-            "model-to-effect authorization path missing")
-    require("Where Anthesis fits alongside other AI platforms." in text,
-            "platform responsibility map missing")
-    for platform in ("Bedrock", "SageMaker", "Copilot Studio", "UiPath", "Power Platform"):
-        require(platform in text, f"platform comparison missing: {platform}")
-    require("Data sovereignty is an end-to-end property" in text,
-            "data-sovereignty boundary missing")
-    require("docs/product/where-anthesis-fits.md" in refs,
-            "use-case and platform responsibility document missing")
-    require("Try Anthesis" in text, "reference trial primary action missing")
-    require("docs/product/try-anthesis.md" in refs, "public trial walkthrough link missing")
-    require("anthesis-community" in refs, "GitHub community navigation link missing")
-    require("Bring an agentic system. Run a bounded trial. Tell us what breaks." in text,
-            "agentic-system trial collaboration section missing")
-    require("services@micrantha.com?subject=Anthesis%20agentic%20system%20trial" in refs,
-            "agentic-system trial contact link missing")
-    require("CONTRIBUTING.md" in refs, "public contribution guide link missing")
-    require("looking-for-collaborators" in refs,
-            "Micrantha collaboration overview link missing")
-    require("disposable Git repository" in text, "reference trial scope missing")
-    require("not universal agent containment" in text, "reference trial trust boundary missing")
-    require("Governance Lab" in text and "Dubnium" in text, "proof paths missing")
-    require("Personal AI system" in text and "not a generally available product" in text,
-            "Dubnium personal-use-case and availability distinction missing")
-    require("not in the runtime critical path" in text, "Governance Lab runtime boundary missing")
-    require("does not define policy authority" in text, "Dubnium policy boundary missing")
-    require("What prevents the agent" in text, "central bypass question missing")
-    require("full-verification.md" in refs, "full verification link missing")
-    require("inference-integrity-demo.md" in refs, "inference runbook link missing")
+    normalized = text.casefold()
+    refs = set(parser.references)
+    require(parser.main_sections == 8, "homepage must contain the hero and seven research sections")
+    for anchor in (
+        "top", "main", "nav-links", "trial", "components", "use-cases", "proof",
+        "integrations", "platforms", "status", "learn-more", "collaborate",
+        "approach", "architecture", "experiments", "publications", "community",
+    ):
+        require(anchor in parser.ids, f"homepage missing research or legacy anchor: {anchor}")
+    for marker in (
+        "Researching authorization in agentic systems",
+        "portable, self-hostable governance for data sovereignty",
+        "access, modify and transmit",
+        "surrounding execution environment must enforce each decision",
+        "Exact-effect decision",
+        "Enforcing adapter / execution boundary",
+        "source of truth",
+        "approval-required and deny stop dispatch",
+        "approval must be bound and validated",
+        "unmediated effect path",
+        "decision correctness from actual enforcement",
+        "Ollama on a MacBook",
+        "no turnkey laptop sandbox or released cross-platform adapters are implied",
+        "A local policy decision does not guarantee local data handling",
+        "responsibility map, not a security ranking",
+        "Data sovereignty is an end-to-end property",
+        "disposable Git repository",
+        "two hard-denied attempts (raw writer and out-of-scope write)",
+        "leaving repository state unchanged",
+        "constrained tool registry",
+        "Neither establishes universal containment",
+        "evaluates declared attempts and recorded evidence",
+        "not live provider execution",
+        "personal self-hosted AI system",
+        "not a generally available distribution",
+        "does not define policy authority",
+        "not in the runtime critical path",
+        "What prevents bypass",
+        "Integration location is not an assurance rating",
+        "enforceability, attribution, least privilege, human approval, auditability and bypass resistance",
+        "bounded integration trials",
+        "negative findings",
+        "discussion draft, not an accepted standard or foundation deliverable",
+    ):
+        require(marker.casefold() in normalized, f"homepage research boundary missing: {marker}")
+    for marker in (*INTEGRATION_MODES, *MATURITY_LABELS):
+        require(marker in text, f"homepage contract missing: {marker}")
     require_public_proof_model(text, "homepage")
-    for label in MATURITY_LABELS:
-        require(label in text, f"homepage maturity label missing: {label}")
+    for target in (
+        "https://github.com/hackelia-micrantha/anthesis-community",
+        "https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/try-anthesis.md",
+        "https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md",
+        "https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/integrations/README.md",
+        "https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/trial-criteria.md",
+        "https://github.com/hackelia-micrantha/anthesis-community/blob/main/CONTRIBUTING.md",
+        "https://github.com/hackelia-micrantha/.github/blob/main/profile/README.md#looking-for-collaborators",
+        "https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/governance-lab-demo.md",
+        "https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/scenarios/demo-packs.md",
+        "https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/inference-integrity-demo.md",
+        "https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/full-verification.md",
+        "https://github.com/hackelia-micrantha/dubnium-community/blob/main/docs/governed-agent-integration.md",
+        "mailto:services@micrantha.com?subject=Anthesis%20agentic%20system%20trial",
+        "project-brief.html", "anthesis.pdf", "security-policy.html",
+    ):
+        require(target in refs, f"homepage reference missing: {target}")
+    for command in ("bash scripts/acquire-anthesis-lab.sh", "bash scripts/run-reference-trial.sh"):
+        require(command in text, f"reference trial command missing: {command}")
+
+    # The detailed comparison is maintained in its existing authoritative document.
+    comparison = (REPO_ROOT / "docs/product/where-anthesis-fits.md").read_text(encoding="utf-8")
+    for platform in ("Ollama", "Dubnium", "Bedrock", "SageMaker", "Copilot Studio", "UiPath", "Power Platform"):
+        require(platform in comparison, f"linked platform responsibility map missing: {platform}")
+    for caveat in ("not a ranking", "not a list of shipped adapters", "Data sovereignty requires more than local authorization"):
+        require(caveat in comparison.replace("**", ""), f"linked platform responsibility boundary missing: {caveat}")
 
 
 def validate_project_brief(parser: DocumentParser) -> None:
@@ -236,15 +259,12 @@ def validate_supporting_assets(
     app_text = APP_PATH.read_text(encoding="utf-8")
     css_text = PROOF_CSS_PATH.read_text(encoding="utf-8")
 
-    for path, parser in (
-        (INDEX_PATH, index_parser),
-        (BRIEF_PATH, brief_parser),
-    ):
-        require("proof.css" in parser.references, f"proof stylesheet is not linked in {path}")
-        require("app.js" in parser.references, f"application script is not linked in {path}")
-
-    require("site-theme.css" in index_parser.references, "homepage must link shared theme")
+    # The research homepage is self-contained; the unchanged brief retains the shared
+    # stylesheet and progressive enhancement contract.
+    require("proof.css" in brief_parser.references, "project brief proof stylesheet missing")
+    require("app.js" in brief_parser.references, "project brief application script missing")
     require("site-theme.css" in brief_parser.references, "project brief must link shared theme")
+    require("app.js" not in index_parser.references, "research homepage must not depend on app.js")
     require("proofStylesheet" not in app_text, "proof stylesheet must not depend on JavaScript injection")
     require(
         "document.documentElement.classList.add('js')" in app_text,

@@ -32,7 +32,7 @@ async function startServer() {
       res.statusCode = 500; res.end('error');
     }
   });
-  await new Promise((resolve) => server.listen(0, resolve));
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   port = server.address().port;
 }
 
@@ -51,70 +51,91 @@ test.afterAll(async () => {
 
 test.describe('Public website', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(`http://localhost:${port}/`);
+    await page.goto(`http://127.0.0.1:${port}/`);
   });
 
-  test('homepage has expected title and heading', async ({ page }) => {
-    await expect(page).toHaveTitle('Anthesis | Data sovereignty for agentic AI');
-    const brand = page.locator('.brand');
-    await expect(brand).toContainText('Anthesis');
-    const h1 = page.locator('h1').first();
-    await expect(h1).toContainText('Your agents.');
-    await expect(h1).toContainText('Your rules.');
+  test('research homepage identifies the project and remains non-indexable', async ({ page }) => {
+    await expect(page).toHaveTitle('Anthesis — Research in governed agentic systems');
+    await expect(page.locator('.brand')).toContainText('Anthesis');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Researching authorization in agentic systems.');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
+    await expect(page.locator('script')).toHaveCount(0);
+    await expect(page.locator('.preview')).toContainText('not a deployed site or release');
   });
 
-  test('homepage leads to the constrained reference trial and public community', async ({ page }) => {
-    const trial = page.locator('#trial');
-    await expect(trial.getByRole('heading', { name: 'Run an authorized write. Attempt a bypass.' })).toBeVisible();
-    await expect(trial.getByRole('link', { name: /complete Try Anthesis walkthrough/ }))
+  test('homepage exposes the constrained trial, proof runbooks, and public community', async ({ page }) => {
+    const experiments = page.locator('#experiments');
+    await expect(experiments.getByRole('heading', { name: 'Reference trial' })).toBeVisible();
+    await expect(experiments.getByText(/two hard-denied attempts.*raw writer and out-of-scope write/)).toBeVisible();
+    await expect(experiments.getByText(/Neither establishes universal containment/)).toBeVisible();
+    await expect(experiments.getByRole('link', { name: 'Try Anthesis: setup and reference trial' }))
       .toHaveAttribute('href', 'https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/try-anthesis.md');
-    await expect(page.locator('.nav-community'))
+    for (const [label, path] of [
+      ['Operator runbook', 'docs/runbooks/governance-lab-demo.md'],
+      ['Scenario catalog', 'docs/scenarios/demo-packs.md'],
+      ['Inference-integrity runbook', 'docs/runbooks/inference-integrity-demo.md'],
+      ['full-verification runbook', 'docs/runbooks/full-verification.md'],
+    ]) {
+      await expect(experiments.getByRole('link', { name: label }))
+        .toHaveAttribute('href', 'https://github.com/ryjen/anthesis-governance-lab/blob/main/' + path);
+    }
+    await expect(page.locator('.hero .frame')).toBeVisible();
+    await expect(page.locator('.hero').getByText(/approval-required and deny stop dispatch/)).toBeVisible();
+    await expect(page.locator('#community').getByRole('link', { name: 'Community repository' }))
       .toHaveAttribute('href', 'https://github.com/hackelia-micrantha/anthesis-community');
-    await expect(page.locator('.boundary-card')).toBeVisible();
-    await expect(page.locator('.sovereignty-band')).toBeVisible();
-    await expect(page.locator('.hero-actions .btn').first()).toHaveAttribute('href', '#trial');
+    await expect(page.locator('.hero .links a').first()).toHaveAttribute('href', '#experiments');
   });
 
-  test('local-first use cases show the real enforcement boundary and integration maturity', async ({ page }) => {
-    const cases = page.locator('#use-cases');
-    await expect(cases.getByRole('heading', { name: 'Keep your data under your authority, from a laptop to a self-hosted system.' })).toBeVisible();
-    await expect(cases.getByText(/Ollama on a MacBook/)).toBeVisible();
-    await expect(cases.getByText(/not a claim that a turnkey Ollama\/MacBook sandbox has shipped/)).toBeVisible();
-    await expect(cases.locator('.action-path li')).toHaveCount(4);
-    await expect(cases.getByText(/A local policy decision does not guarantee local data handling/)).toBeVisible();
-    await expect(cases.getByRole('link', { name: /Read use cases, integration boundaries/ }))
-      .toHaveAttribute('href', 'https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md');
+  test('research hypotheses preserve the real enforcement boundary and maturity', async ({ page }) => {
+    const modes = page.locator('#integrations');
+    await expect(modes.locator('tbody tr')).toHaveCount(6);
+    await expect(modes.getByText(/Ollama on a MacBook/)).toBeVisible();
+    await expect(modes.getByText(/no turnkey laptop sandbox or released cross-platform adapters/)).toBeVisible();
+    await expect(modes.getByText(/A local policy decision does not guarantee local data handling/)).toBeVisible();
+    await expect(page.locator('#architecture').getByText(/not a generally available distribution/)).toBeVisible();
+    await expect(page.locator('#architecture').getByText(/Not in the runtime critical path/)).toBeVisible();
+    for (const label of ['Runnable now', 'Reference integration', 'In development']) {
+      await expect(page.locator('#status').getByText(label, { exact: true }).first()).toBeVisible();
+    }
   });
 
-  test('platform comparison is a responsibility map with sovereignty caveats', async ({ page }) => {
-    const section = page.locator('#platforms');
-    await expect(section.locator('tbody tr')).toHaveCount(8);
+  test('linked platform responsibility map retains sovereignty and integration caveats', async ({ page }) => {
+    const section = page.locator('#integrations');
     await expect(section.getByText(/not a security ranking/)).toBeVisible();
-    await expect(section.getByText(/Data sovereignty is an end-to-end property/)).toBeVisible();
-    await expect(section.getByText(/not a claim of released adapters/)).toBeVisible();
-    await expect(section.getByRole('link', { name: 'Amazon Bedrock / AgentCore' }))
-      .toHaveAttribute('href', 'https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html');
+    await expect(page.locator('#status').getByText(/Data sovereignty is an end-to-end property/)).toBeVisible();
+    await expect(section.getByText(/not claims that every adapter is released/)).toBeVisible();
+    await expect(section.getByRole('link', { name: 'use cases and platform responsibility map' }))
+      .toHaveAttribute('href', 'https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md');
     await page.setViewportSize({ width: 390, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
-  test('mobile navigation closes on Escape and on internal link activation', async ({ page }) => {
+  test('mobile navigation is keyboard-accessible and legacy fragments resolve without script', async ({ page, browser }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const toggle = page.getByRole('button', { name: 'Menu' });
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await page.keyboard.press('Escape');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(toggle).toBeFocused();
-    await toggle.click();
-    await page.locator('.nav-links a[href="#trial"]').click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(page).toHaveURL(/#trial$/);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main')).toBeFocused();
+    await expect(page).toHaveURL(/#main$/);
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(nav.getByRole('link', { name: 'Experiments' })).toBeVisible();
+    await nav.getByRole('link', { name: 'Experiments' }).click();
+    await expect(page).toHaveURL(/#experiments$/);
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
+    try {
+      const noScriptPage = await context.newPage();
+      await noScriptPage.goto(`http://127.0.0.1:${port}/`);
+      await expect(noScriptPage.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(noScriptPage.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+      for (const fragment of ['top', 'nav-links', 'trial', 'components', 'proof', 'platforms', 'use-cases', 'collaborate', 'learn-more', 'status', 'integrations']) {
+        await expect(noScriptPage.locator('#' + fragment)).toHaveCount(1);
+      }
+    } finally { await context.close(); }
   });
 
   test('project brief explains gateway, enforcement, and reference trial', async ({ page }) => {
-    await page.goto(`http://localhost:${port}/project-brief.html`);
+    await page.goto(`http://127.0.0.1:${port}/project-brief.html`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Anthesis');
     await expect(page.getByText('Portable, self-hostable governance for data sovereignty in agentic AI.')).toBeVisible();
     await expect(page.getByRole('link', { name: /Follow the reference trial/ }))
@@ -131,19 +152,32 @@ test.describe('Public website', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
-  test('responsive homepage keeps navigation, actions and boundary inside the viewport', async ({ page }) => {
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 844 });
-      await expect(page.locator('.boundary-card')).toBeVisible();
-      await expect(page.locator('.hero-actions .btn').first()).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-        `unexpected horizontal overflow at ${width}px`).toBe(true);
+  test('responsive research homepage retains content, navigation, and theme accessibility', async ({ page }) => {
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme });
+      for (const width of [320, 390, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(page.locator('.hero .frame')).toBeVisible();
+        await expect(page.locator('.hero .links a').first()).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+          `unexpected ${colorScheme} horizontal overflow at ${width}px`).toBe(true);
+      }
     }
+    await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active', reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 844 });
+    await expect(page.getByRole('region', { name: 'Integration modes and bypass questions' })).toBeVisible();
+    const table = page.getByRole('region', { name: 'Integration modes and bypass questions' });
+    await table.focus();
+    await expect(table).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(page.getByRole('link', { name: 'Anthesis whitepaper' })).toHaveAttribute('href', 'anthesis.pdf');
+    await expect(page.getByRole('link', { name: 'Project brief' })).toHaveAttribute('href', 'project-brief.html');
+    await expect(page.getByRole('link', { name: 'Security policy' })).toHaveAttribute('href', 'security-policy.html');
   });
 
   test('security policy has a usable mobile menu and visible content without JavaScript', async ({ page, browser }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`http://localhost:${port}/security-policy.html`);
+    await page.goto(`http://127.0.0.1:${port}/security-policy.html`);
     const toggle = page.getByRole('button', { name: 'Menu' });
     await expect(toggle).toBeVisible();
     await toggle.click();
@@ -159,7 +193,7 @@ test.describe('Public website', () => {
     });
     try {
       const noScriptPage = await noScriptContext.newPage();
-      await noScriptPage.goto(`http://localhost:${port}/security-policy.html`);
+      await noScriptPage.goto(`http://127.0.0.1:${port}/security-policy.html`);
       await expect(noScriptPage.getByRole('heading', { name: 'Scope' })).toBeVisible();
       await expect(noScriptPage.locator('.nav-links').getByRole('link', { name: 'Home' })).toBeVisible();
       await expect(noScriptPage.locator('.nav-toggle')).toBeHidden();
@@ -172,7 +206,7 @@ test.describe('Public website', () => {
   });
 
   test('health page responds with 200', async ({ request }) => {
-    const r = await request.get(`http://localhost:${port}/health.html`);
+    const r = await request.get(`http://127.0.0.1:${port}/health.html`);
     expect(r.status()).toBe(200);
   });
 });
