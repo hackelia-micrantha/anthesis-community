@@ -32,7 +32,7 @@ MATURITY_LABELS = (
 
 PROOF_MARKERS = (
     "7 canonical governance scenarios",
-    "9 / 27 demo packs / scenarios",
+    "9 packs 27 general synthetic scenarios",
     "24 inference-integrity scenarios",
 )
 
@@ -167,6 +167,8 @@ def validate_homepage(parser: DocumentParser) -> None:
         "Neither establishes universal containment",
         "evaluates declared attempts and recorded evidence",
         "not live provider execution",
+        "not executions of those declared effects",
+        "correct policy decisions alone do not establish containment",
         "personal self-hosted AI system",
         "not a generally available distribution",
         "does not define policy authority",

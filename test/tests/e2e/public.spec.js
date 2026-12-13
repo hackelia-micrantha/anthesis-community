@@ -66,6 +66,9 @@ test.describe('Public website', () => {
   test('homepage exposes the constrained trial, proof runbooks, and public community', async ({ page }) => {
     const experiments = page.locator('#experiments');
     await expect(experiments.getByRole('heading', { name: 'Reference trial' })).toBeVisible();
+    await expect(experiments.getByRole('heading', { name: '27 general synthetic scenarios' })).toBeVisible();
+    await expect(experiments.getByText('9 packs', { exact: true })).toBeVisible();
+    await expect(experiments.getByText(/not executions of those declared effects/)).toBeVisible();
     await expect(experiments.getByText(/two hard-denied attempts.*raw writer and out-of-scope write/)).toBeVisible();
     await expect(experiments.getByText(/Neither establishes universal containment/)).toBeVisible();
     await expect(experiments.getByRole('link', { name: 'Try Anthesis: setup and reference trial' }))
@@ -167,6 +170,10 @@ test.describe('Public website', () => {
     await page.setViewportSize({ width: 320, height: 844 });
     await expect(page.getByRole('region', { name: 'Integration modes and bypass questions' })).toBeVisible();
     const table = page.getByRole('region', { name: 'Integration modes and bypass questions' });
+    for (const name of ['System responsibilities and boundaries', 'Integration modes and bypass questions', 'Research status and qualification boundaries']) {
+      await expect(page.getByRole('region', { name, exact: true })).toHaveCount(1);
+    }
+    await expect(page.locator('#status').getByText(/correct policy decisions alone do not establish containment/)).toBeVisible();
     await table.focus();
     await expect(table).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
