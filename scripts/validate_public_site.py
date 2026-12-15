@@ -261,12 +261,16 @@ def validate_supporting_assets(
     app_text = APP_PATH.read_text(encoding="utf-8")
     css_text = PROOF_CSS_PATH.read_text(encoding="utf-8")
 
-    # The research homepage is self-contained; the unchanged brief retains the shared
+    # The research homepage uses released static CSS and optional theme controls; the unchanged brief retains the shared
     # stylesheet and progressive enhancement contract.
     require("proof.css" in brief_parser.references, "project brief proof stylesheet missing")
     require("app.js" in brief_parser.references, "project brief application script missing")
     require("site-theme.css" in brief_parser.references, "project brief must link shared theme")
     require("app.js" not in index_parser.references, "research homepage must not depend on app.js")
+    for asset in ("theme.js", "assets/phyllotaxis/chroma.css", "assets/phyllotaxis/venation.css"):
+        require(asset in index_parser.references, f"homepage missing released theme asset: {asset}")
+    for control in ("theme-toggle", "theme-system", "theme-state"):
+        require(control in index_parser.ids, f"homepage missing accessible theme control: {control}")
     require("proofStylesheet" not in app_text, "proof stylesheet must not depend on JavaScript injection")
     require(
         "document.documentElement.classList.add('js')" in app_text,

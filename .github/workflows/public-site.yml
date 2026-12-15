@@ -7,6 +7,7 @@ on:
       - "scripts/validate_public_site.py"
       - "docs/product/where-anthesis-fits.md"
       - "test/**"
+      - "THIRD_PARTY_NOTICES.md"
       - ".github/workflows/public-site.yml"
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - "scripts/validate_public_site.py"
       - "docs/product/where-anthesis-fits.md"
       - "test/**"
+      - "THIRD_PARTY_NOTICES.md"
       - ".github/workflows/public-site.yml"
 
 permissions:
@@ -40,7 +42,13 @@ jobs:
           node-version: '22'
       - name: Install website browser test dependencies
         working-directory: test
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify released Phyllotaxis assets
+        working-directory: test
+        run: |
+          cmp "$(node -p 'require.resolve("@micrantha/phyllotaxis/chroma.css")')" ../web/assets/phyllotaxis/chroma.css
+          cmp "$(node -p 'require.resolve("@micrantha/phyllotaxis/venation.css")')" ../web/assets/phyllotaxis/venation.css
+          cmp node_modules/@micrantha/phyllotaxis/LICENSE ../web/assets/phyllotaxis/LICENSE.txt
       - name: Install Chromium for Playwright
         working-directory: test
         run: npx playwright install --with-deps chromium

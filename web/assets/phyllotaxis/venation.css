@@ -1,0 +1,82 @@
+.pt-stack,
+.pt-inline,
+.pt-cluster,
+.pt-switcher {
+  display: flex;
+}
+
+.pt-stack {
+  flex-direction: column;
+}
+
+.pt-inline-wrap,
+.pt-cluster,
+.pt-switcher {
+  flex-wrap: wrap;
+}
+
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--pt-grid-min)), 1fr)
+  );
+}
+
+.pt-switcher > * {
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: calc((var(--pt-switcher-threshold) - 100%) * 999);
+  min-inline-size: 0;
+}
+
+.pt-container {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.pt-gap-none { gap: var(--phyllotaxis-space-none); }
+.pt-gap-xs { gap: var(--phyllotaxis-space-xs); }
+.pt-gap-sm { gap: var(--phyllotaxis-space-sm); }
+.pt-gap-md { gap: var(--phyllotaxis-space-md); }
+.pt-gap-lg { gap: var(--phyllotaxis-space-lg); }
+.pt-gap-xl { gap: var(--phyllotaxis-space-xl); }
+
+.pt-row-gap-none { row-gap: var(--phyllotaxis-space-none); }
+.pt-row-gap-xs { row-gap: var(--phyllotaxis-space-xs); }
+.pt-row-gap-sm { row-gap: var(--phyllotaxis-space-sm); }
+.pt-row-gap-md { row-gap: var(--phyllotaxis-space-md); }
+.pt-row-gap-lg { row-gap: var(--phyllotaxis-space-lg); }
+.pt-row-gap-xl { row-gap: var(--phyllotaxis-space-xl); }
+
+.pt-column-gap-none { column-gap: var(--phyllotaxis-space-none); }
+.pt-column-gap-xs { column-gap: var(--phyllotaxis-space-xs); }
+.pt-column-gap-sm { column-gap: var(--phyllotaxis-space-sm); }
+.pt-column-gap-md { column-gap: var(--phyllotaxis-space-md); }
+.pt-column-gap-lg { column-gap: var(--phyllotaxis-space-lg); }
+.pt-column-gap-xl { column-gap: var(--phyllotaxis-space-xl); }
+
+.pt-align-start { align-items: flex-start; }
+.pt-align-center { align-items: center; }
+.pt-align-end { align-items: flex-end; }
+.pt-align-baseline { align-items: baseline; }
+.pt-align-stretch { align-items: stretch; }
+
+.pt-justify-start { justify-content: flex-start; }
+.pt-justify-center { justify-content: center; }
+.pt-justify-end { justify-content: flex-end; }
+.pt-justify-between { justify-content: space-between; }
+
+.pt-max-width-narrow { max-width: var(--phyllotaxis-content-width-narrow); }
+.pt-max-width-readable { max-width: var(--phyllotaxis-content-width-readable); }
+.pt-max-width-wide { max-width: var(--phyllotaxis-content-width-wide); }
+.pt-max-width-full { max-width: var(--phyllotaxis-content-width-full); }
+
+.pt-gutter-none { padding-inline: var(--phyllotaxis-space-none); }
+.pt-gutter-xs { padding-inline: var(--phyllotaxis-space-xs); }
+.pt-gutter-sm { padding-inline: var(--phyllotaxis-space-sm); }
+.pt-gutter-md { padding-inline: var(--phyllotaxis-space-md); }
+.pt-gutter-lg { padding-inline: var(--phyllotaxis-space-lg); }
+.pt-gutter-xl { padding-inline: var(--phyllotaxis-space-xl); }
+.pt-gutter-page { padding-inline: var(--phyllotaxis-gutter-page); }

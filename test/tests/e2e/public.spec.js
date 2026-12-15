@@ -8,7 +8,7 @@ let server, port;
 
 function contentTypeFor(file) {
   const ext = path.extname(file).toLowerCase();
-  const map = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.json': 'application/json', '.txt': 'text/plain' };
+  const map = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.json': 'application/json', '.txt': 'text/plain' };
   return map[ext] || 'application/octet-stream';
 }
 
@@ -59,7 +59,8 @@ test.describe('Public website', () => {
     await expect(page.locator('.brand')).toContainText('Anthesis');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Researching authorization in agentic systems.');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
-    await expect(page.locator('script')).toHaveCount(0);
+    await expect(page.locator('script')).toHaveCount(1);
+    await expect(page.locator('script')).toHaveAttribute('src', 'theme.js');
     await expect(page.locator('.preview')).toContainText('not a deployed site or release');
   });
 
@@ -125,12 +126,14 @@ test.describe('Public website', () => {
     await expect(nav.getByRole('link', { name: 'Experiments' })).toBeVisible();
     await nav.getByRole('link', { name: 'Experiments' }).click();
     await expect(page).toHaveURL(/#experiments$/);
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
+    const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark', viewport: { width: 320, height: 844 } });
     try {
       const noScriptPage = await context.newPage();
       await noScriptPage.goto(`http://127.0.0.1:${port}/`);
       await expect(noScriptPage.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(noScriptPage.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+      await expect(noScriptPage.locator('#theme-settings')).toBeHidden();
+      expect(await noScriptPage.locator('html').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(17, 17, 17)');
       for (const fragment of ['top', 'nav-links', 'trial', 'components', 'proof', 'platforms', 'use-cases', 'collaborate', 'learn-more', 'status', 'integrations']) {
         await expect(noScriptPage.locator('#' + fragment)).toHaveCount(1);
       }
@@ -180,6 +183,74 @@ test.describe('Public website', () => {
     await expect(page.getByRole('link', { name: 'Anthesis whitepaper' })).toHaveAttribute('href', 'anthesis.pdf');
     await expect(page.getByRole('link', { name: 'Project brief' })).toHaveAttribute('href', 'project-brief.html');
     await expect(page.getByRole('link', { name: 'Security policy' })).toHaveAttribute('href', 'security-policy.html');
+  });
+
+  test('package-backed theme follows System, overrides, persistence and keyboard reset', async ({ page }) => {
+    const root = page.locator('html');
+    const toggle = page.getByRole('button', { name: 'Dark mode' });
+    const reset = page.getByRole('button', { name: 'Use system color scheme' });
+    const scheme = () => root.evaluate(el => getComputedStyle(el).colorScheme);
+    const canvas = () => root.evaluate(el => getComputedStyle(el).backgroundColor);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    const lightCanvas = await canvas();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    const darkCanvas = await canvas();
+    expect(darkCanvas).not.toBe(lightCanvas);
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'light');
+    expect(await scheme()).toBe('light');
+    expect(await canvas()).toBe(lightCanvas);
+    await page.reload();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'light');
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    expect(await canvas()).toBe(darkCanvas);
+    await reset.focus();
+    await page.keyboard.press('Enter');
+    await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+    await expect(reset).toHaveAttribute('aria-pressed', 'true');
+    expect(await canvas()).toBe(lightCanvas);
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+    await toggle.focus();
+    expect(await toggle.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none');
+    const rect = await toggle.boundingBox();
+    expect(rect.width).toBeGreaterThanOrEqual(44);
+    expect(rect.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('theme preference safely degrades with unavailable storage or CSS', async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 320, height: 844 } });
+    try {
+      await context.addInitScript(() => {
+        for (const method of ['getItem', 'setItem', 'removeItem']) {
+          Object.defineProperty(Storage.prototype, method, { value() { throw new Error('storage unavailable'); } });
+        }
+      });
+      const page = await context.newPage();
+      const external = [];
+      page.on('request', req => {
+        if (!req.url().startsWith(`http://127.0.0.1:${port}/`)) external.push(req.url());
+      });
+      await page.goto(`http://127.0.0.1:${port}/`);
+      const root = page.locator('html');
+      const toggle = page.getByRole('button', { name: 'Dark mode' });
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+      await toggle.click();
+      await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'light');
+      await page.getByRole('button', { name: 'Use system color scheme' }).click();
+      await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+      expect(external).toEqual([]);
+      await page.route('**/assets/phyllotaxis/chroma.css', route => route.abort());
+      await page.reload();
+      await expect(page.locator('#theme-settings')).toBeHidden();
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Anthesis whitepaper' })).toBeVisible();
+    } finally { await context.close(); }
   });
 
   test('security policy has a usable mobile menu and visible content without JavaScript', async ({ page, browser }) => {
