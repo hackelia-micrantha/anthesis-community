@@ -66,6 +66,10 @@ p{margin-bottom:1rem}
 .cell{padding:1.1rem;min-width:0}
 .cell+.cell{border-left:1px solid var(--phyllotaxis-color-border,CanvasText)}
 .cell p:last-child{margin-bottom:0}
+/* Match Dubnium capability accents in the two selected content groups. */
+:is(#approach,#experiments) .cells > .cell{background:light-dark(#e8efe7,#263a32)}
+:is(#approach,#experiments) .cells > .cell:nth-child(3n + 2){background:light-dark(#e8eef4,#283747)}
+:is(#approach,#experiments) .cells > .cell:nth-child(3n){background:light-dark(#f3ecdf,#3b3428)}
 .metric{display:block;font:700 2rem/1.2 var(--phyllotaxis-font-mono,monospace);margin:.5rem 0}
 .table-wrap{border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;overflow:auto}
 .table-wrap:focus-visible{outline:3px solid var(--phyllotaxis-color-focus,CanvasText);outline-offset:3px}
