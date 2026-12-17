@@ -189,7 +189,8 @@ test.describe('Public website', () => {
   test('package-backed theme follows System, overrides, persistence and keyboard reset', async ({ page }) => {
     const root = page.locator('html');
     const toggle = page.getByRole('button', { name: 'Dark mode' });
-    const reset = page.getByRole('button', { name: 'Use system color scheme' });
+    await expect(page.locator('#theme-settings button')).toHaveCount(1);
+    await expect(toggle).toHaveAccessibleDescription(/press Shift\+Enter or Shift\+Space/i);
     const scheme = () => root.evaluate(el => getComputedStyle(el).colorScheme);
     const canvas = () => root.evaluate(el => getComputedStyle(el).backgroundColor);
     await page.emulateMedia({ colorScheme: 'light' });
@@ -211,17 +212,78 @@ test.describe('Public website', () => {
     await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
     await page.emulateMedia({ colorScheme: 'light' });
     expect(await canvas()).toBe(darkCanvas);
-    await reset.focus();
-    await page.keyboard.press('Enter');
+    await toggle.focus();
+    await page.keyboard.press('Shift+Enter');
     await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
-    await expect(reset).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#theme-state')).toHaveText('System: light');
     expect(await canvas()).toBe(lightCanvas);
+    await toggle.press('Enter');
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    await toggle.press('Shift+Space');
+    await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+    await expect(page.locator('#theme-state')).toHaveText('System: light');
+    expect(await page.evaluate(() => localStorage.getItem('anthesis.theme'))).toBeNull();
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
     await toggle.focus();
     expect(await toggle.evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none');
     const rect = await toggle.boundingBox();
     expect(rect.width).toBeGreaterThanOrEqual(44);
     expect(rect.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test('single theme control resets on a completed hold, cancels movement, and accepts the next click', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    const root = page.locator('html');
+    const toggle = page.getByRole('button', { name: 'Dark mode' });
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    await toggle.click({ delay: 550 });
+    await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+    expect(await page.evaluate(() => localStorage.getItem('anthesis.theme'))).toBeNull();
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    const r = await toggle.boundingBox();
+    const x = r.x + r.width / 2, y = r.y + r.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 15, y);
+    await page.waitForTimeout(550);
+    await page.mouse.up();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'light');
+    await toggle.click({ delay: 550 });
+    await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('touch hold restores System and interrupted touch preserves the preference', async ({ browser }) => {
+    const context = await browser.newContext({ hasTouch: true, isMobile: true,
+      colorScheme: 'light', viewport: { width: 390, height: 844 } });
+    try {
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${port}/`);
+      const root = page.locator('html');
+      const toggle = page.getByRole('button', { name: 'Dark mode' });
+      await toggle.tap();
+      await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+      const rect = await toggle.boundingBox();
+      const touchPoints = [{ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }];
+      const cdp = await context.newCDPSession(page);
+      const touch = (type, points = []) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      await touch('touchStart', touchPoints);
+      await page.waitForTimeout(550);
+      await touch('touchCancel');
+      await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+      await touch('touchStart', touchPoints);
+      await page.waitForTimeout(550);
+      await touch('touchEnd');
+      await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
+      expect(await page.evaluate(() => localStorage.getItem('anthesis.theme'))).toBeNull();
+      await toggle.tap();
+      await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'dark');
+    } finally { await context.close(); }
   });
 
   test('theme preference safely degrades with unavailable storage or CSS', async ({ browser }) => {
@@ -243,7 +305,7 @@ test.describe('Public website', () => {
       await expect(toggle).toHaveAttribute('aria-pressed', 'true');
       await toggle.click();
       await expect(root).toHaveAttribute('data-phyllotaxis-scheme', 'light');
-      await page.getByRole('button', { name: 'Use system color scheme' }).click();
+      await toggle.press('Shift+Enter');
       await expect(root).not.toHaveAttribute('data-phyllotaxis-scheme', /.+/);
       expect(external).toEqual([]);
       await page.route('**/assets/phyllotaxis/chroma.css', route => route.abort());
