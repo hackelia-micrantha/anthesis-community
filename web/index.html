@@ -73,10 +73,11 @@ p{margin-bottom:1rem}
 .metric{display:block;font:700 2rem/1.2 var(--phyllotaxis-font-mono,monospace);margin:.5rem 0}
 .table-wrap{border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;overflow:auto}
 .table-wrap:focus-visible{outline:3px solid var(--phyllotaxis-color-focus,CanvasText);outline-offset:3px}
-table{border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:.92rem}
 th,td{padding:.8rem;vertical-align:top;border-bottom:1px solid var(--phyllotaxis-color-border,CanvasText)}
 th{background:var(--phyllotaxis-color-surface,Canvas);font-size:.8rem}
-tr:last-child td{border-bottom:0}
+tbody tr:last-child > :is(th,td){border-bottom:0}
+#architecture tr > :first-child{white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .two>article{min-width:0}
 .note{border-left:3px solid var(--phyllotaxis-color-border,CanvasText);background:var(--phyllotaxis-color-surface,Canvas);padding:.9rem 1rem;margin-top:1rem;font-size:.9rem}
