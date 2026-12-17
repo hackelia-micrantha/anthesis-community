@@ -61,7 +61,8 @@ test.describe('Public website', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
     await expect(page.locator('script')).toHaveCount(1);
     await expect(page.locator('script')).toHaveAttribute('src', 'theme.js');
-    await expect(page.locator('.preview')).toContainText('not a deployed site or release');
+    await expect(page.locator('.preview')).toHaveCount(0);
+    await expect(page.locator('footer')).not.toContainText('not a production release');
   });
 
   test('homepage exposes the constrained trial, proof runbooks, and public community', async ({ page }) => {
