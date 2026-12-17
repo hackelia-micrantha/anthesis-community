@@ -1,356 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-phyllotaxis-profile="utility">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Anthesis | Data sovereignty for agentic AI</title>
-  <meta name="description" content="Anthesis is a portable, self-hostable governance solution for data sovereignty in agentic AI. Define how agents may access, modify, and transmit your data, and enforce those decisions in your own runtime." />
-  <meta name="robots" content="index, follow" />
-  <meta name="author" content="Micrantha" />
-  <meta name="theme-color" content="#111914" />
-  <link rel="canonical" href="https://anthesis.micrantha.com/" />
-  <meta property="og:title" content="Anthesis | Data sovereignty for agentic AI" />
-  <meta property="og:description" content="Keep authority over your data when agents act. Anthesis provides portable, self-hostable policy decisions for access, mutation, and transmission through enforced runtime boundaries." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Anthesis" />
-  <meta property="og:url" content="https://anthesis.micrantha.com/" />
-  <meta property="og:image" content="https://anthesis.micrantha.com/authority_gate.svg" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Anthesis | Data sovereignty for agentic AI" />
-  <meta name="twitter:description" content="Portable, self-hostable agent governance for data sovereignty: policy-bound actions, approvals, and attributable execution evidence." />
-  <meta name="twitter:image" content="https://anthesis.micrantha.com/authority_gate.svg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Anthesis",
-    "description": "A portable, self-hostable governance solution for data sovereignty in agentic AI, providing deterministic authorization and evidence for agent actions.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "publisher": {"@type": "Organization", "name": "Micrantha"}
-  }
-  </script>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="proof.css" />
-  <link rel="stylesheet" href="site-theme.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="hero" id="top">
-      <nav class="nav" aria-label="Primary">
-        <a class="brand" href="#top" aria-label="Anthesis home"><span class="brand-mark" aria-hidden="true">A</span><span>Anthesis<span class="brand-period">.</span></span></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-        <div class="nav-links" id="nav-links">
-          <a href="#trial">Try Anthesis</a>
-          <a href="#components">How it works</a>
-          <a href="#use-cases">Use cases</a>
-          <a href="#proof">Public proof</a>
-          <a href="#collaborate">Collaborate</a>
-          <a class="nav-community" href="https://github.com/hackelia-micrantha/anthesis-community" aria-label="Anthesis community on GitHub"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.637 22.41c.575.106.787-.25.787-.556v-2.03c-3.2.696-3.875-1.357-3.875-1.357-.524-1.33-1.28-1.686-1.28-1.686-1.046-.714.08-.7.08-.7 1.156.081 1.764 1.186 1.764 1.186 1.027 1.76 2.695 1.252 3.35.958.104-.744.402-1.252.731-1.54-2.555-.291-5.24-1.278-5.24-5.686 0-1.256.45-2.282 1.185-3.088-.119-.29-.514-1.46.112-3.045 0 0 .966-.309 3.163 1.18A11.03 11.03 0 0 1 12 6.15c.976.005 1.96.132 2.877.387 2.195-1.489 3.159-1.18 3.159-1.18.628 1.585.233 2.755.115 3.045.738.806 1.183 1.832 1.183 3.088 0 4.419-2.69 5.392-5.253 5.678.414.358.783 1.063.783 2.143v3.043c0 .309.207.668.793.554A11.5 11.5 0 0 0 12 .5Z"/></svg><span>Community</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </nav>
-      <div class="hero-content">
-        <div class="hero-text">
-          <p class="eyebrow">Portable, self-hostable data sovereignty for agentic AI</p>
-          <h1>Your agents.<br>Your <em>rules.</em></h1>
-          <p class="lede">Keep authority over your code, tools, and data. Anthesis puts explicit policy between an agent’s intent and its actions.</p>
-          <p class="hero-detail">Define how agents access, modify, and transmit your resources. An independent, deterministic decision must be enforced by the tool, gateway, or isolated runtime that actually performs the action.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#trial">Try Anthesis — run a governed action <span aria-hidden="true">↗</span></a>
-            <a class="hero-secondary" href="#components">Explore the boundary <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero-note">Independent of the model. Dubnium is one optional personal-system integration, not a prerequisite.</p>
-        </div>
-        <aside class="boundary-card" aria-label="The action boundary">
-          <div class="boundary-heading"><span>The action boundary</span><span>01 / Architecture</span></div>
-          <div class="boundary-node"><span class="boundary-symbol" aria-hidden="true">⌘</span><div><strong>Agent / model</strong><small>Proposes an exact effect</small></div><span class="boundary-tag">Untrusted input</span></div>
-          <div class="boundary-connector">action + actor + target + context</div>
-          <div class="boundary-gate">
-            <div class="boundary-gate-title"><span class="boundary-mini-mark" aria-hidden="true">A</span><strong>Anthesis</strong><span>Policy boundary</span></div>
-            <p>Is this action authorized?</p>
-            <div class="boundary-checks"><span>Policy</span><span>Authority</span><span>Approval</span></div>
-            <div class="boundary-outcomes"><span>Allow</span><span>Require approval</span><span>Deny</span></div>
-          </div>
-          <div class="boundary-connector">authorized effects only</div>
-          <div class="boundary-node"><div><strong>Constrained executor</strong><small>Codebase · tools · services</small></div><span class="boundary-symbol end" aria-hidden="true">▤</span></div>
-          <div class="boundary-evidence">↳ Decision + execution evidence</div>
-          <p class="boundary-foot">Enforcement depends on closing every bypass path.</p>
-        </aside>
-      </div>
-      <div class="principles" aria-label="Anthesis design principles">
-        <span>Explicit authority</span><span>Deterministic decisions</span><span>Bounded execution</span><span>Traceable outcomes</span>
-      </div>
-    </header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Research into exact-effect authorization, runtime enforcement and reproducible evidence for data sovereignty in agentic systems."><title>Anthesis — Research in governed agentic systems</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="assets/phyllotaxis/chroma.css">
+<link rel="stylesheet" href="assets/phyllotaxis/venation.css">
+<style>html{color-scheme:light dark}
 
-    <main id="main">
+[hidden]{display:none!important}
 
-      <section id="use-cases" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Local-first by design</p>
-          <h2>Keep your data under your authority, from a laptop to a self-hosted system.</h2>
-          <p>Define which agents can reach which resources, which changes need approval, and where protected data may be sent. Apply the same authorization contract to a developer's repository, a personal AI system, or a selected enterprise workflow. The runtime must enforce the policy at actual execution and data-transfer boundaries.</p>
-        </div>
-        <div class="use-case-grid">
-          <article class="panel use-case">
-            <p class="case-label">Individual developer · target integration</p>
-            <h3>Keep a local coding agent within your repository policy.</h3>
-            <p>Run a model using Ollama on a MacBook and use an agent that proposes file, shell, Git, and network operations. An Anthesis adapter can authorize specific paths and commands, require approval for sensitive changes, and deny out-of-scope effects.</p>
-            <p class="case-limit"><strong>Current status:</strong> This is the intended portable developer workflow, not a claim that a turnkey Ollama/MacBook sandbox has shipped. The public reference trial uses a constrained tool registry and a disposable Git repository; it is not universal agent containment.</p>
-          </article>
-          <article class="panel use-case">
-            <p class="case-label">Personal AI system · reference use case</p>
-            <h3>Use Anthesis to govern a personally operated AI system.</h3>
-            <p>Dubnium is a personal, self-hosted system for running local models, coordinating agents, and operating tools on infrastructure its owner controls. It provides a concrete use case for Anthesis authorization across a broader personal environment—not the required way to run Anthesis.</p>
-            <p class="case-limit"><strong>Availability:</strong> Dubnium is currently a personal system and reference integration, not a generally available product. A public release may follow in the future; no release or support commitment is implied. Its runtime owns execution and isolation; Anthesis owns policy authority.</p>
-          </article>
-          <article class="panel use-case">
-            <p class="case-label">Existing agent platforms · integration profile</p>
-            <h3>Add a common decision boundary to selected high-impact actions.</h3>
-            <p>Evaluate an adapter for an existing agent or workflow at the point where it changes a repository, invokes a privileged API, publishes an artifact, or sends data to an external service.</p>
-            <p class="case-limit"><strong>Boundary:</strong> Platform-native governance remains relevant. Anthesis cannot control actions that bypass the selected adapter or reach the same resource directly.</p>
-          </article>
-        </div>
-        <div class="local-path panel">
-          <h3>One protected action: from model proposal to the source of truth</h3>
-          <ol class="action-path" aria-label="Example agent action and enforcement path">
-            <li><strong>Model and agent</strong><span>Propose a write to a source file.</span></li>
-            <li><strong>Anthesis</strong><span>Bind actor, target, policy, and approval to the exact proposed effect.</span></li>
-            <li><strong>Enforcing adapter</strong><span>Reject the operation or execute it with the permitted scope.</span></li>
-            <li><strong>Source of truth</strong><span>Change the repository and record the observed outcome.</span></li>
-          </ol>
-          <p class="case-limit"><strong>Sovereignty boundary:</strong> A local policy decision does not guarantee local data handling or complete containment. If an agent or its tools retain direct shell, filesystem, network, or credential access, they may bypass Anthesis or send protected data elsewhere.</p>
-          <p><a class="text-link" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md">Read use cases, integration boundaries, and platform responsibilities →</a></p>
-        </div>
-      </section>
+.theme-settings{display:flex;align-items:center;gap:.25rem}
 
-      <div class="sovereignty-band">
-        <div>
-          <p class="eyebrow">Data sovereignty, in practice</p>
-          <h2>Keep control where your <em>data lives.</em></h2>
-        </div>
-        <div>
-          <p class="sovereignty-lead">Choose where agents run.<br>Define what they can touch.<br>Decide what can leave.</p>
-          <p>Anthesis supplies policy decisions for protected actions. Your model endpoint, agent runtime, filesystem, credentials, network and storage must enforce the surrounding data boundary.</p>
-          <p class="sovereignty-limit">Local inference alone does not prevent unauthorized tool access or data egress.</p>
-        </div>
-      </div>
+.theme-toggle,.theme-system{border:0;background:transparent;color:var(--phyllotaxis-color-text,CanvasText);cursor:pointer;font:inherit;min-width:44px;min-height:44px;padding:0}
 
-      <section id="components" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Responsibility boundaries</p>
-          <h2>Reasoning is flexible. Authority is explicit.</h2>
-          <p>An agent can propose an action without being permitted to perform it. Anthesis makes that decision separate and inspectable.</p>
-        </div>
-        <div class="boundary-layout">
-          <div class="panel boundary-diagram" role="img" aria-label="An agent request crosses the Anthesis governance decision before bounded execution returns evidence. Governance Lab independently tests the public contract.">
-            <div class="flow-node">Agent request</div>
-            <div class="flow-arrow" aria-hidden="true">↓</div>
-            <div class="flow-node emphasis">Anthesis governance boundary</div>
-            <div class="flow-arrow" aria-hidden="true">↓</div>
-            <div class="flow-node">Bounded execution</div>
-            <div class="flow-arrow" aria-hidden="true">↓</div>
-            <div class="flow-node">Evidence and outcome</div>
-            <div class="independent-check">Governance Lab independently tests the public Anthesis contract and is not in the runtime critical path.</div>
-          </div>
-          <div class="table-wrap">
-            <table class="responsibility-table">
-              <caption class="sr-only">Anthesis ecosystem responsibilities</caption>
-              <thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Anthesis</th><td>Policy authority, deterministic evaluator semantics, approval requirements, capabilities, evidence semantics, and provenance.</td></tr>
-                <tr><th scope="row">Governance Lab</th><td>Independent conformance, synthetic scenario packs, inference-integrity fixtures, reports, and walkthroughs. It does not execute production effects.</td></tr>
-                <tr><th scope="row">Dubnium</th><td>Personal AI system and reference runtime for models, agents, governed tools, execution, and runtime evidence. It consumes decisions and does not define policy authority; it is not a required Anthesis component.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+.theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px}
 
-      <section id="trial" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Start here · runnable reference trial</p>
-          <h2>Run an authorized write. Attempt a bypass.</h2>
-          <p>Use the public Governance Lab's signed evaluator and constrained reference runtime to inspect one real mutation in a disposable Git repository and two hard-denied attempts.</p>
-        </div>
-        <div class="trial-layout">
-          <div class="panel">
-            <h3>Two commands, then inspect the evidence</h3>
-            <p>Clone <a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab">Anthesis Governance Lab</a>, then run these commands from the repository root:</p>
-            <pre class="trial-command"><code>bash scripts/acquire-anthesis-lab.sh
-bash scripts/run-reference-trial.sh</code></pre>
-            <p>Inspect the repository diff and decision/outcome JSON. The runtime exposes only the governed repository writer for this effect; the raw writer is not registered.</p>
-            <p><a class="btn trial-doc-link" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/try-anthesis.md">Open the complete Try Anthesis walkthrough →</a></p>
-          </div>
-          <div class="panel trial-outcomes">
-            <h3>What the trial demonstrates</h3>
-            <p><span class="status-label runnable">Authorized</span> The exact permitted file write produces an inspectable diff and decision/outcome evidence.</p>
-            <p><span class="status-label development">Denied</span> A raw tool call and an out-of-scope file path are blocked with repository state unchanged.</p>
-            <p><strong>Boundary:</strong> This local harness does not prove containment against a hostile OS user or an arbitrary runtime with direct shell, filesystem, network, or credential access.</p>
-          </div>
-        </div>
-      </section>
+.theme-icon{width:24px;height:24px}
 
-      <section id="proof" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Runnable public proof</p>
-          <h2>Reproduce the decision contract independently.</h2>
-          <p>Governance Lab evaluates declared attempts and recorded evidence deterministically; it does not execute the declared production effects. Dubnium is a personal self-hosted AI system that provides one separate bounded runtime integration, not a requirement for using Anthesis or a generally available product.</p>
-        </div>
-        <div class="split status-grid">
-          <article class="panel">
-            <p class="status-label runnable">Runnable now</p>
-            <h3>7 canonical governance scenarios</h3>
-            <p>Stable public conformance fixtures for deterministic allow, approval-required, policy-deny, and engine-guard outcomes.</p>
-            <p><a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/governance-lab-demo.md">Open the operator runbook →</a></p>
-          </article>
-          <article class="panel">
-            <p class="status-label runnable">Runnable now</p>
-            <h3>9 packs / 27 scenarios</h3>
-            <p>Broader synthetic governed-action coverage across documentation, source, CI/release, dependencies, secrets, tools, runtimes, administration, and adversarial declarations.</p>
-            <p><a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/scenarios/demo-packs.md">Inspect the demo packs →</a></p>
-          </article>
-          <article class="panel">
-            <p class="status-label runnable">Runnable now</p>
-            <h3>24 inference-integrity scenarios</h3>
-            <p>Recorded provider-neutral evidence for identity, seed/token integrity, verifier trust, routing, supervisor/specialist localization, re-verification, operating modes, and recovery.</p>
-            <p><a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/inference-integrity-demo.md">Open the inference-integrity runbook →</a></p>
-          </article>
-        </div>
-        <div class="trust-note">
-          <p><strong>Reproduce everything:</strong> use the Governance Lab <a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/full-verification.md">full-verification runbook</a> for signed evaluator acquisition, expected counts, controlled mismatch checks, evidence generation, and checksums.</p>
-        </div>
-      </section>
+.theme-system{font-size:.78rem;text-decoration:underline;text-underline-offset:.15em}
 
-      <section id="integrations" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Integration assurance</p>
-          <h2>Enforcement depends on the bypass paths you close.</h2>
-          <p>Tool wrappers, MCP mediation, gateways, capability validation, and sandboxes can all host governance boundaries. The runtime must make the chosen boundary authoritative.</p>
-        </div>
-        <div class="table-wrap">
-          <table class="integration-table">
-            <caption class="sr-only">Anthesis integration enforcement locations and assurance conditions</caption>
-            <thead><tr><th scope="col">Mode</th><th scope="col">Enforcement location</th><th scope="col">Required bypass control</th><th scope="col">Typical assurance</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Tool wrapper / invoke</th><td>Tool surface</td><td>Raw effectful tools are unavailable to the agent.</td><td>Moderate to strong</td></tr>
-              <tr><th scope="row">MCP mediation</th><td>Tool surface</td><td>Raw downstream MCP servers, credentials, and direct service paths are unavailable or constrained.</td><td>Moderate to strong</td></tr>
-              <tr><th scope="row">Gateway / sidecar</th><td>Infrastructure</td><td>Downstream effects are unreachable except through the governed gateway.</td><td>Strong</td></tr>
-              <tr><th scope="row">Capability tokens</th><td>Infrastructure / downstream tool</td><td>Effects reject missing, expired, altered, replayed, or out-of-scope grants.</td><td>Strong</td></tr>
-              <tr><th scope="row">SDK wrapper</th><td>Application</td><td>Direct clients and raw credentials are blocked or the mode is explicitly advisory.</td><td>Advisory to moderate</td></tr>
-              <tr><th scope="row">Sandboxed runtime</th><td>Runtime</td><td>Filesystem, network, process, credentials, and tools are unavailable outside governed paths.</td><td>Runtime-enforced when complete</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="trust-note">
-          <p><strong>What prevents the agent from producing this effect without crossing Anthesis?</strong> The table is a reference, not an assurance guarantee for a particular deployment.</p>
-          <p><a class="text-link" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/integrations/README.md">Read the integration modes →</a></p>
-        </div>
-      </section>
+button:focus-visible{outline:3px solid var(--phyllotaxis-color-focus,CanvasText);outline-offset:3px}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-      <section id="platforms" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Different responsibilities, possible integrations</p>
-          <h2>Where Anthesis fits alongside other AI platforms.</h2>
-          <p>These products operate at different layers; this is a responsibility map, not a security ranking. Bedrock AgentCore, UiPath, and Microsoft products include native governance capabilities that may overlap with Anthesis.</p>
-        </div>
-        <div class="table-wrap" role="region" aria-label="Anthesis and AI platform responsibility comparison" tabindex="0">
-          <table class="integration-table platform-table">
-            <caption class="sr-only">Comparison of model serving, agent orchestration, governed execution and business automation responsibilities</caption>
-            <thead><tr><th scope="col">System</th><th scope="col">Primary role</th><th scope="col">Relationship to Anthesis</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="https://docs.ollama.com/capabilities/tool-calling">Ollama</a></th><td>Local model serving and tool-call generation.</td><td>The agent application executes tool requests. Anthesis can govern selected actions through a mediated integration; Ollama alone is not that enforcement boundary.</td></tr>
-              <tr><th scope="row">Anthesis</th><td>Portable authorization, approval, and decision/evidence contracts.</td><td>Evaluates exact effects independently of the model; requires an enforcing integration for the selected action.</td></tr>
-              <tr><th scope="row"><a href="https://github.com/hackelia-micrantha/dubnium-community/blob/main/docs/governed-agent-integration.md">Dubnium</a></th><td>Personal self-hosted AI system for local models, agents, and tools; a possible future public release.</td><td>A personal use case and reference consumer of Anthesis authorization, not a released product or Anthesis dependency.</td></tr>
-              <tr><th scope="row"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html">Amazon Bedrock / AgentCore</a></th><td>Managed model and agent infrastructure, including gateway policy controls.</td><td>Overlapping native authorization capabilities. Anthesis is an optional external decision boundary only for effects a real integration mediates.</td></tr>
-              <tr><th scope="row"><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html">Amazon SageMaker AI</a></th><td>Machine-learning training and model deployment infrastructure.</td><td>A potential model-lifecycle or execution provider; not a replacement for an independent exact-action authorization contract.</td></tr>
-              <tr><th scope="row"><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio">Microsoft Copilot Studio</a></th><td>Building and managing agents and workflows with enterprise connectors.</td><td>Its native governance applies inside its own supported surfaces. Anthesis would need an explicit adapter to govern selected effects.</td></tr>
-              <tr><th scope="row"><a href="https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/overview">UiPath / Maestro</a></th><td>Orchestrating AI agents, software robots, and people in business processes.</td><td>Existing workflow and governance controls may be sufficient; Anthesis could add a shared external policy boundary where independently justified.</td></tr>
-              <tr><th scope="row"><a href="https://learn.microsoft.com/en-us/power-platform/">Microsoft Power Platform</a></th><td>Business applications, automations, agents, and data integration.</td><td>A possible source or destination for selected governed actions, subject to its own identity, connector, and policy controls.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="trust-note">
-          <p><strong>Data sovereignty is an end-to-end property:</strong> Anthesis helps the resource owner set and evaluate rules for access, mutation, and transmission, but locally hosted authorization alone does not keep source code or prompts on-device. The agent, model endpoint, tools, telemetry, credentials, and external transfers must also be constrained within the chosen trust boundary.</p>
-          <p><strong>Integration status:</strong> This table describes architectural relationships, not a claim of released adapters or universal enforcement across the listed products. <a class="text-link" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md">Read the detailed responsibility map →</a></p>
-        </div>
-      </section>
+@media(forced-colors:active){.theme-icon .inverse-dot{fill:Canvas}
+}
 
-      <section id="status" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Current maturity</p>
-          <h2>Use precise claims for each layer.</h2>
-          <p>Public materials distinguish deterministic evaluation, bounded reference execution, and broader production assurance.</p>
-        </div>
-        <div class="split status-grid">
-          <article class="panel"><p class="status-label runnable">Runnable now</p><h3>Deterministic public validation</h3><p>Signed evaluator acquisition, 7 canonical scenarios, 9 packs / 27 scenarios, 24 inference-integrity scenarios, reports, controlled mismatch exercises, and reproducible evidence.</p></article>
-          <article class="panel"><p class="status-label reference">Reference integration</p><h3>Dubnium: a personal AI system</h3><p>Dubnium demonstrates one self-hosted composition with exact authorization binding, approval-gated constrained tools, and runtime evidence. A broader public release is possible in the future, but is not available or promised today.</p></article>
-          <article class="panel"><p class="status-label development">In development</p><h3>Broader production assurance</h3><p>Additional enforcement profiles and stronger live inference-integrity capture, replay, independent verification, containment, and recovery.</p></article>
-        </div>
-        <div class="trust-note">
-          <p><strong>Trust boundary:</strong> Governance Lab demonstrates deterministic contract behavior over synthetic declarations and recorded evidence. It does not prove universal effect enforcement or live non-bypassability. Those guarantees depend on the actual integration environment.</p>
-        </div>
-      </section>
+*{box-sizing:border-box}
+body{margin:0;background:var(--phyllotaxis-color-canvas,Canvas);color:var(--phyllotaxis-color-text,CanvasText);font:16px/1.55 var(--phyllotaxis-font-body,system-ui,sans-serif)}
+a{color:var(--phyllotaxis-color-link,LinkText);text-underline-offset:.15em}
+a:visited{color:var(--phyllotaxis-color-link-visited,VisitedText)}
+a:focus-visible{outline:3px solid var(--phyllotaxis-color-focus,CanvasText);outline-offset:3px}
+.wrap{width:min(76rem,calc(100% - 2rem))}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--phyllotaxis-color-canvas,Canvas);padding:.5rem}
+.skip:focus{top:.5rem}
+header{border-bottom:1px solid var(--phyllotaxis-color-border,CanvasText)}
+.nav{padding:var(--phyllotaxis-space-md,1rem) 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:750;font-size:1.2rem;color:var(--phyllotaxis-color-text,CanvasText);text-decoration:none}
+.mark{border:1px solid var(--phyllotaxis-color-border,CanvasText);display:grid;place-items:center;width:2.3rem;height:2.3rem;background:var(--phyllotaxis-color-surface,Canvas);font:700 1.2rem Georgia,serif}
+.nav nav{gap:.5rem 1.1rem;font-size:.88rem}
+.meta,.kicker{font:600 .78rem/1.5 var(--phyllotaxis-font-mono,monospace);color:var(--phyllotaxis-color-text-muted,CanvasText);letter-spacing:.04em}
+.preview{border-bottom:1px solid var(--phyllotaxis-color-border,CanvasText);background:var(--phyllotaxis-color-surface,Canvas);padding:.55rem 0;font-size:.82rem;color:var(--phyllotaxis-color-text-muted,CanvasText)}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;letter-spacing:-.025em;max-width:21ch;margin-bottom:1rem}
+h2{font-size:1.45rem;line-height:1.2;margin-bottom:.6rem}
+h3{font-size:1rem;margin-bottom:.4rem}
+p{margin-bottom:1rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;padding:2.5rem 0;align-items:start}
+.lead{font-size:1.12rem;max-width:66ch}
+.links{gap:.6rem 1rem}
+.status{font-size:.85rem;color:var(--phyllotaxis-color-text-muted,CanvasText);border-top:1px solid var(--phyllotaxis-color-border,CanvasText);padding-top:.75rem;margin-top:1.5rem}
+.frame{border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;overflow:hidden;margin:0}
+.frame>figcaption,.frame-title{background:var(--phyllotaxis-color-surface,Canvas);border-bottom:1px solid var(--phyllotaxis-color-border,CanvasText);padding:.65rem .9rem;font:600 .8rem/1.5 var(--phyllotaxis-font-mono,monospace)}
+.diagram{padding:1rem;text-align:center}
+.node{padding:.7rem;border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:0;background:var(--phyllotaxis-color-surface,Canvas)}
+.node strong,.node small{display:block}
+.diagram [aria-hidden=true]{user-select:none}
+.node small{font-size:.82rem;color:var(--phyllotaxis-color-text-muted,CanvasText)}
+.edge{font: .76rem/1.5 var(--phyllotaxis-font-mono,monospace);padding:.4rem;color:var(--phyllotaxis-color-text-muted,CanvasText)}
+.fig-note{font-size:.8rem;color:var(--phyllotaxis-color-text-muted,CanvasText);padding:.8rem 1rem;border-top:1px solid var(--phyllotaxis-color-border,CanvasText);margin:0}
+.section{border-top:1px solid var(--phyllotaxis-color-border,CanvasText);padding:1.9rem 0}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.section-head p{color:var(--phyllotaxis-color-text-muted,CanvasText);margin:0}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;overflow:hidden}
+.cell{padding:1.1rem;min-width:0}
+.cell+.cell{border-left:1px solid var(--phyllotaxis-color-border,CanvasText)}
+.cell p:last-child{margin-bottom:0}
+/* Match Dubnium capability accents in the two selected content groups. */
+:is(#approach,#experiments) .cells > .cell{background:light-dark(#e8efe7,#263a32)}
+:is(#approach,#experiments) .cells > .cell:nth-child(3n + 2){background:light-dark(#e8eef4,#283747)}
+:is(#approach,#experiments) .cells > .cell:nth-child(3n){background:light-dark(#f3ecdf,#3b3428)}
+.metric{display:block;font:700 2rem/1.2 var(--phyllotaxis-font-mono,monospace);margin:.5rem 0}
+.table-wrap{border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;overflow:auto}
+.table-wrap:focus-visible{outline:3px solid var(--phyllotaxis-color-focus,CanvasText);outline-offset:3px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:.92rem}
+th,td{padding:.8rem;vertical-align:top;border-bottom:1px solid var(--phyllotaxis-color-border,CanvasText)}
+th{background:var(--phyllotaxis-color-surface,Canvas);font-size:.8rem}
+tr:last-child td{border-bottom:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.two>article{min-width:0}
+.note{border-left:3px solid var(--phyllotaxis-color-border,CanvasText);background:var(--phyllotaxis-color-surface,Canvas);padding:.9rem 1rem;margin-top:1rem;font-size:.9rem}
+.note p:last-child{margin:0}
+code{font-family:var(--phyllotaxis-font-mono,monospace);overflow-wrap:anywhere}
+pre{padding:1rem;overflow:auto;background:var(--phyllotaxis-color-surface,Canvas);border:1px solid var(--phyllotaxis-color-border,CanvasText);border-radius:8px;font-size:.85rem}
+footer{border-top:1px solid var(--phyllotaxis-color-border,CanvasText);padding:1.5rem 0;color:var(--phyllotaxis-color-text-muted,CanvasText);font-size:.85rem}
+ul{padding-left:1.3rem}
+li+li{margin-top:.4rem}
+@media(max-width:720px){.hero,.section-head,.two,.cells{grid-template-columns:minmax(0,1fr);gap:1rem}
+.hero{padding:1.5rem 0}
+.cells{gap:0}
+.cell+.cell{border-left:0;border-top:1px solid var(--phyllotaxis-color-border,CanvasText)}
+.nav nav{gap:.5rem .9rem}
+th,td{padding:.6rem}
+.wrap{width:calc(100% - 2rem)}
+}
+@media(forced-colors:active){.node,.note,.mark{border:1px solid CanvasText}
+}
 
-      <section id="learn-more" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Learn more</p>
-          <h2>Good governance should be inspectable.</h2>
-        </div>
-        <div class="split resource-grid">
-          <div class="panel"><h3>Run Governance Lab</h3><p>Use the short stakeholder walkthrough or reproduce every current public proof surface.</p><p><a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/walkthroughs/stakeholder-demo.md">Stakeholder walkthrough →</a><br /><a class="text-link" href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/full-verification.md">Full verification →</a></p></div>
-          <div class="panel"><h3>Dubnium personal-system case study</h3><p>Read how the personally operated Dubnium system provides one reference execution boundary for Anthesis. Dubnium is not required to run Anthesis and is not currently offered as a general-purpose release. The runnable Anthesis trial is separate.</p><p><a class="text-link" href="https://github.com/hackelia-micrantha/dubnium-community/blob/main/docs/governed-agent-integration.md">Dubnium public integration reference →</a></p></div>
-          <div class="panel"><h3>Read the project brief</h3><p>See the problem, proof model, integration modes, maturity, and adoption path in one concise document.</p><p><a class="text-link" href="project-brief.html">Project brief →</a></p></div>
-          <div class="panel"><h3>Read the whitepaper</h3><p>Longer-form architecture and governance material.</p><p><a class="text-link" href="anthesis.pdf">Whitepaper →</a></p></div>
-          <div class="panel"><h3>Read the engineering notes</h3><p>Long-form context on the problem, architecture, and public governance proof. This project site remains authoritative for current product status.</p><p><a class="text-link" href="https://ryanjennin.gs/posts/anthesis-governance-demo/">24 Scenarios That Prove Your AI Agent Follows Rules →</a><br /><a class="text-link" href="https://ryanjennin.gs/posts/anthesis-rfc-governance-update/">Anthesis Update: Memory, Governance, and Beyond the SDLC →</a><br /><a class="text-link" href="https://ryanjennin.gs/posts/ai-sdlc/">AI SDLC: automating the grind →</a><br /><a class="text-link" href="https://ryanjennin.gs/tags/anthesis/">All Anthesis posts →</a></p></div>
-        </div>
-      </section>
-      <section id="collaborate" class="section reveal">
-        <div class="section-head">
-          <p class="eyebrow">Collaborate</p>
-          <h2>Bring an agentic system. Run a bounded trial. Tell us what breaks.</h2>
-          <p>Anthesis is actively looking for existing agentic systems to run focused integration trials. The goal is to measure integration effort, uncover bypass paths, test whether the policy and evidence model maps cleanly to systems not designed around Anthesis, and gather operator feedback before broader production assumptions harden.</p>
-        </div>
-        <div class="split status-grid">
-          <article class="panel">
-            <h3>Agentic-system trial partners</h3>
-            <p>Bring a coding agent, supervisor/specialist system, MCP/tool workflow, automation platform, or other agentic runtime. Pick one low-risk consequential action and test Anthesis around that boundary.</p>
-            <p><a class="text-link" href="mailto:services@micrantha.com?subject=Anthesis%20agentic%20system%20trial">Discuss a trial →</a></p>
-          </article>
-          <article class="panel">
-            <h3>Security and governance review</h3>
-            <p>Challenge exact-effect authorization, approval binding, capabilities, evidence, provenance, replay, bypass resistance, and failure-closed behavior.</p>
-          </article>
-          <article class="panel">
-            <h3>Design partners and adopters</h3>
-            <p>Bring concrete workflows where data sovereignty, local or self-hosted operation, privileged tools, approvals, or audit evidence materially constrain the design.</p>
-          </article>
-          <article class="panel">
-            <h3>Integrations and conformance</h3>
-            <p>Help validate adapters, gateways, MCP/tool mediation, runtime enforcement profiles, synthetic adversarial scenarios, and independent reproduction of public claims.</p>
-            <p><a class="text-link" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/CONTRIBUTING.md">Public contribution guide →</a></p>
-          </article>
-          <article class="panel">
-            <h3>Strategic collaboration</h3>
-            <p>Help test product direction, applied research, sustainable distribution, and production adoption. Micrantha-wide strategic-partner and co-founder conversations are coordinated at the organization level.</p>
-            <p><a class="text-link" href="https://github.com/hackelia-micrantha/.github/blob/main/profile/README.md#looking-for-collaborators">Micrantha collaboration overview →</a></p>
-          </article>
-        </div>
-        <p class="case-limit"><strong>Trial feedback:</strong> Integration friction, awkward policy mappings, uncloseable bypasses, unacceptable overhead, and negative results are useful findings—not failed trials.</p>
-        <p class="case-limit"><strong>Boundary:</strong> The core implementation remains closed source. Collaboration on the public repository does not grant access to private code, production topology, credentials, policy, operational evidence, or private roadmap material.</p>
-      </section>
-
-    </main>
-  </div>
-
-  <footer class="footer">
-    <div class="footer-content">
-      <p>Anthesis — portable governance for data sovereignty in agentic AI.</p>
-      <p class="mono"><a href="project-brief.html">Project brief</a> · <a href="anthesis.pdf">Whitepaper</a> · <a href="https://github.com/hackelia-micrantha/anthesis-community">Community repository</a></p>
-      <p class="footer-meta">All rights reserved © <a href="https://micrantha.com">Micrantha.com</a></p>
-    </div>
-  </footer>
-  <script src="app.js"></script>
-</body>
-</html>
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap pt-container nav pt-cluster pt-align-center pt-justify-between pt-gap-md"><a class="brand" href="#top" aria-label="Anthesis home"><span class="mark" aria-hidden="true">A</span>Anthesis</a><nav class="pt-cluster" id="nav-links" aria-label="Primary"><a href="#approach">Approach</a><a href="#architecture">Architecture</a><a href="#experiments">Experiments</a><a href="#integrations">Integration</a><a href="#status">Project status</a><a href="#publications">Publications</a><a href="#community">Community</a></nav><div class="theme-settings" id="theme-settings" hidden>
+<button class="theme-toggle" type="button" id="theme-toggle" aria-label="Dark mode" aria-describedby="theme-state" aria-pressed="false">
+<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 0 1 0 20 5 5 0 0 1 0-10 5 5 0 0 0 0-10Z" fill="currentColor"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle class="inverse-dot" cx="12" cy="17" r="1.6" fill="var(--phyllotaxis-color-canvas,Canvas)"/></svg>
+</button><button class="theme-system" type="button" id="theme-system" aria-label="Use system color scheme" aria-pressed="true">System</button><span class="sr-only" id="theme-state" aria-live="polite"></span></div></div></header>
+<div class="preview"><div class="wrap pt-container">Experimental homepage study · revised design candidate · not a deployed site or release</div></div>
+<main class="wrap pt-container" id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title"><div><p class="kicker">MICRANTHA · AGENTIC SYSTEMS RESEARCH</p><h1 id="title">Researching authorization in agentic systems.</h1><p class="lead">Anthesis investigates how independent policy decisions can govern consequential AI-agent actions, without making a model or its reasoning the source of authority.</p><p>We study portable, self-hostable governance for data sovereignty: how agents may access, modify and transmit resources under the owner’s authority. Exact-effect authorization is the mechanism; the surrounding execution environment must enforce each decision.</p><div class="links pt-cluster"><a href="#experiments">Reproduce the experiments</a><a href="#architecture">Read the system model</a><a href="https://github.com/hackelia-micrantha/anthesis-community">Public contracts</a></div><p class="status">Active development · Public specifications and experiments · Closed core implementation</p></div>
+<figure class="frame" aria-labelledby="fig1"><figcaption id="fig1">FIG. 01 — CONCEPTUAL AUTHORIZATION BOUNDARY</figcaption><div class="diagram"><div class="node"><strong>Agent / model</strong><small>Untrusted proposed effect</small></div><div class="edge"><span aria-hidden="true">↓</span> actor · action · target · context</div><div class="node gate"><strong>Anthesis: policy authority</strong><small>Exact-effect decision · approval · scope</small></div><div class="edge"><span aria-hidden="true">↓</span> allow only · approval-required and deny stop dispatch</div><div class="node runtime"><strong>Enforcing adapter / execution boundary</strong><small>Tool, gateway or isolated runtime</small></div><div class="edge"><span aria-hidden="true">↓</span> authorized execution at the source of truth</div><div class="node evidence"><strong>Evidence and verification</strong><small>Decision record · effect record · independent checks</small></div></div><p class="fig-note">Conceptual model, not a deployment diagram. Approval-required and deny do not dispatch the effect; an approval must be bound and validated before authorized execution. An unmediated effect path can invalidate the enforcement claim.</p></figure></section>
+<section class="section" id="approach"><div class="section-head"><div><p class="kicker">01 / RESEARCH QUESTIONS</p><h2>What makes an agentic effect governable?</h2></div><p>The research separates decision correctness from actual enforcement. Each property must be evaluated at its own boundary.</p></div><div class="cells"><article class="cell"><p class="kicker">RQ1 / AUTHORITY</p><h3>Exact-effect decisions</h3><p>Can an independent evaluator bind authorization to a specific actor, action and resource rather than trusting model intent?</p></article><article class="cell"><p class="kicker">RQ2 / ENFORCEMENT</p><h3>Bypass resistance</h3><p>What must the execution environment constrain to prevent an agent from producing the same effect through another path?</p></article><article class="cell"><p class="kicker">RQ3 / EVIDENCE</p><h3>Reproducible outcomes</h3><p>Can an independent observer distinguish a permitted decision, an attempted execution and a verified effect?</p></article></div></section>
+<section class="section" id="architecture"><div class="section-head"><div><p class="kicker">02 / SYSTEM MODEL</p><h2 id="components">Separate authority, execution and verification.</h2></div><p>Components have distinct responsibilities. Composing them does not automatically establish stronger security.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="System responsibilities and boundaries"><table><thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th><th scope="col">Boundary</th></tr></thead><tbody><tr><td><strong>Anthesis</strong></td><td>Policy, approval and exact-effect decision semantics</td><td>Does not itself establish runtime containment</td></tr><tr><td><a href="https://github.com/hackelia-micrantha/dubnium-community">Dubnium</a></td><td>Reference agentic computing environment and execution integration</td><td>Personal self-hosted AI system and optional reference integration; not a generally available distribution and does not define policy authority</td></tr><tr><td><a href="https://github.com/ryjen/anthesis-governance-lab">Governance Lab</a></td><td>Independent synthetic conformance and recorded-evidence evaluation</td><td>Not in the runtime critical path</td></tr></tbody></table></div></section>
+<section class="section" id="experiments"><div class="section-head"><div><p class="kicker">03 / METHODS &amp; EVIDENCE</p><h2>Reproduce the contract before extending the claim.</h2></div><p>Published scenario counts describe separate test surfaces, not a combined assurance score. Reproduce pinned evaluator results independently before generalizing.</p></div><div class="cells"><article class="cell"><p class="kicker">DETERMINISTIC CONFORMANCE</p><span class="metric">7</span><h3>Canonical governance scenarios</h3><p>Allow, approval-required and denial outcomes.</p><p><a href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/governance-lab-demo.md">Operator runbook</a></p></article><article class="cell"><p class="kicker">SYNTHETIC DECLARATIONS</p><span class="metric">9 packs</span><h3>27 general synthetic scenarios</h3><p>Governed-action declarations across SDLC and operational domains, not executions of those declared effects.</p><p><a href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/scenarios/demo-packs.md">Scenario catalog</a></p></article><article class="cell"><p class="kicker">RECORDED EVIDENCE</p><span class="metric">24</span><h3>Inference-integrity scenarios</h3><p>Identity, routing, verification and recovery evidence; separate from the 27-case catalog. The lab evaluates recorded evidence, not live provider execution.</p><p><a href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/inference-integrity-demo.md">Inference-integrity runbook</a></p></article></div><div class="two" style="margin-top:1.4rem"><article><h3 id="trial">Reference trial</h3><p>Observe one authorized write in a disposable Git repository and two hard-denied attempts (raw writer and out-of-scope write), each leaving repository state unchanged. Inspect the resulting diff and decision/outcome records.</p><p>From the root of a clone of the <a href="https://github.com/ryjen/anthesis-governance-lab">Governance Lab repository</a>:</p><pre><code>bash scripts/acquire-anthesis-lab.sh
+bash scripts/run-reference-trial.sh</code></pre><p><a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/try-anthesis.md">Try Anthesis: setup and reference trial</a></p></article><article><h3>Limitations and falsification</h3><p>The lab evaluates declared attempts and recorded evidence. The reference trial uses a constrained tool registry. Neither establishes universal containment against an adversarial OS user or an arbitrary agent with direct credentials, filesystem or network access.</p><p>Unexpected authorization, unmediated effects and missing evidence are important negative findings.</p><a href="https://github.com/ryjen/anthesis-governance-lab">Inspect the laboratory and runbooks</a></article></div><p class="note" id="proof"><strong>Reproduction protocol:</strong> the <a href="https://github.com/ryjen/anthesis-governance-lab/blob/main/docs/runbooks/full-verification.md">full-verification runbook</a> covers signed evaluator acquisition, expected outcomes, controlled mismatches and checksums.</p></section>
+<section class="section" id="integrations"><div class="section-head"><div><p class="kicker">04 / INTEGRATION HYPOTHESES</p><h2>What prevents bypass?</h2></div><p>Integration location is not an assurance rating. These are conditions to test, not claims that every adapter is released.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Integration modes and bypass questions"><table><thead><tr><th scope="col">Integration mode</th><th scope="col">Question for evaluation</th></tr></thead><tbody><tr><th scope="row">Tool wrapper / invoke</th><td>Is the governed tool the only exposed writer?</td></tr><tr><th scope="row">MCP mediation</th><td>Can the agent reach raw MCP servers or credentials?</td></tr><tr><th scope="row">Gateway / sidecar</th><td>Are downstream effects unreachable except through the gateway?</td></tr><tr><th scope="row">Capability tokens</th><td>Are missing, expired, altered, replayed and out-of-scope grants rejected?</td></tr><tr><th scope="row">SDK wrapper</th><td>Can code invoke direct clients or use raw credentials?</td></tr><tr><th scope="row">Sandboxed runtime</th><td>Are unmediated filesystem, network, process, credential and tool effects blocked?</td></tr></tbody></table></div><p class="note" id="use-cases">Local model serving (for example Ollama on a MacBook), personal systems and enterprise platforms provide different execution surfaces. A local policy decision does not guarantee local data handling or containment; no turnkey laptop sandbox or released cross-platform adapters are implied. The linked comparison is a responsibility map, not a security ranking. See the <a id="platforms" href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/where-anthesis-fits.md">use cases and platform responsibility map</a> for comparisons, and the <a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/integrations/README.md">integration mode contracts</a> for assumptions.</p></section>
+<section class="section" id="status"><div class="section-head"><div><p class="kicker">05 / RESEARCH STATUS</p><h2>Claims and qualification boundaries</h2></div><p>These are published project descriptions, not fresh experimental results from this design study.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Research status and qualification boundaries"><table><thead><tr><th scope="col">Research surface</th><th scope="col">Maturity</th><th scope="col">Remaining question</th></tr></thead><tbody><tr><td>Deterministic contract evaluation</td><td>Runnable now</td><td>Independent reproduction against pinned contracts</td></tr><tr><td>Constrained reference execution</td><td>Runnable now</td><td>Scope and bypass conditions for the selected integration</td></tr><tr><td>Dubnium</td><td>Reference integration</td><td>Broader runtime qualification and operating evidence</td></tr><tr><td>Production assurance</td><td>In development</td><td>Live evidence, non-bypassability, recovery and integration overhead</td></tr></tbody></table></div><div class="note"><p><strong>Data sovereignty is an end-to-end property.</strong> Local inference or a local policy evaluator does not alone guarantee data residency or prevent unauthorized transmission. An external execution boundary must enforce each authorized effect and constrain alternate effect paths; correct policy decisions alone do not establish containment.</p></div></section>
+<section class="section" id="publications"><p class="kicker">06 / RESEARCH MATERIAL</p><h2 id="learn-more">Publications and technical references</h2><ul><li><a href="anthesis.pdf">Anthesis whitepaper</a> — architecture and governance background</li><li><a href="project-brief.html">Project brief</a> — research context and trial scope</li><li><a href="security-policy.html">Security policy</a> — responsible disclosure and project boundaries</li><li><a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/integrations/README.md">Integration modes</a> — enforcement locations and assumptions</li><li><a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/rfcs/agent-tool-authorization-conformance-proposal.md">Agent tool authorization conformance proposal</a> — discussion draft, not an accepted standard or foundation deliverable</li><li><a href="https://github.com/hackelia-micrantha/dubnium-community/blob/main/docs/governed-agent-integration.md">Dubnium reference integration</a> — one personally operated composition</li><li><a href="https://ryanjennin.gs/tags/anthesis/">Engineering notes</a> — historical project context</li></ul></section>
+<section class="section" id="community"><p class="kicker">07 / COLLABORATIVE RESEARCH</p><h2 id="collaborate">Bring a system. Test one boundary. Report the result.</h2><p>We welcome bounded integration trials, independent reproduction, security review and feedback on negative results. Focus on a low-risk consequential effect, its authority paths, integration overhead and observable evidence. Evaluate <a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/docs/product/trial-criteria.md">enforceability, attribution, least privilege, human approval, auditability and bypass resistance</a>. Contact the project privately before sharing sensitive environment details.</p><p class="links pt-cluster"><a href="https://github.com/hackelia-micrantha/anthesis-community/blob/main/CONTRIBUTING.md">Contribution guide</a><a href="mailto:services@micrantha.com?subject=Anthesis%20agentic%20system%20trial">Discuss a trial</a><a href="https://github.com/hackelia-micrantha/.github/blob/main/profile/README.md#looking-for-collaborators">Micrantha collaboration</a><a href="https://github.com/hackelia-micrantha/anthesis-community">Community repository</a><a href="https://anthesis.micrantha.com/">Current production website</a></p></section></main>
+<footer><div class="wrap pt-container">Anthesis · <a href="https://micrantha.com">Micrantha</a> · Research design study<br>Public information only. No analytics, external fonts or third-party scripts. Experimental homepage using Phyllotaxis alpha.3; not a production release. All rights reserved © Micrantha.</div></footer></body></html>

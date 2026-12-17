@@ -8,6 +8,7 @@
     "test:e2e:install": "npx playwright install"
   },
   "devDependencies": {
+    "@micrantha/phyllotaxis": "0.1.0-alpha.3",
     "@playwright/test": "^1.40.0"
   }
 }
