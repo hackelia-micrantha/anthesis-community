@@ -269,7 +269,7 @@ def validate_supporting_assets(
     require("app.js" not in index_parser.references, "research homepage must not depend on app.js")
     for asset in ("theme.js", "assets/phyllotaxis/chroma.css", "assets/phyllotaxis/venation.css"):
         require(asset in index_parser.references, f"homepage missing released theme asset: {asset}")
-    for control in ("theme-toggle", "theme-system", "theme-state"):
+    for control in ("theme-toggle", "theme-hint", "theme-state"):
         require(control in index_parser.ids, f"homepage missing accessible theme control: {control}")
     require("proofStylesheet" not in app_text, "proof stylesheet must not depend on JavaScript injection")
     require(
